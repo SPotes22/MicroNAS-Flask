@@ -9,15 +9,17 @@
 1. **Clona el repositorio o descarga el `.zip`:**
 
 ```bash
-git clone https://github.com/SPotes22/Paranoid-Vault.git
-cd microNAS
+git clone https://github.com/SPotes22/MicroNAS-Flask.git
+cd MicroNAS-Flask
 ```
 
-2. **Crea una carpeta llamada `archivos` en la raíz del proyecto:**
+2. **Pon tus propias claves** (opcional para probar, necesario para usarlo de verdad):
 
 ```bash
-mkdir archivos
+cp env.ejemplo .env
 ```
+
+En `.env` van la llave de las sesiones (`SECRET_KEY`) y las tres claves. Si falta la llave, se usa una al azar en cada arranque. La carpeta `archivos` se crea sola.
 
 3. **Crea un entorno virtual (opcional pero recomendado):**
 
@@ -56,12 +58,22 @@ python servidor.py
 
 | Rol      | Permisos                     | Usuario    | Contraseña   |
 |----------|------------------------------|------------|--------------|
-| Admin    | Subir, listar, borrar        | `admin`    | `admin123`   |
+| Admin    | Subir, listar, borrar        | `admin`    | La de `servidor.py` |
 | Cliente  | Subir y listar               | `cliente`  | `cliente123` |
 | Usuario  | Solo puede leer archivos     | `usuario`  | `usuario123` |
 
-Las contrasenias recomiendo moverlas a un .env o crear el modulo de usuarios en un archivo aparte de servidor.py para mayor seguridad y modularidad
- 
+Las claves de prueba son públicas, para que funcione al clonar. Se cambian en `.env`.
+
+## Versión vulnerable
+
+La etiqueta [`vulnerable-tesis`](https://github.com/SPotes22/MicroNAS-Flask/tree/vulnerable-tesis) guarda la versión con la que se mide [OctoMatrix](https://github.com/SPotes22/OctoMatrix): permite borrar archivos fuera de la carpeta. Es solo para laboratorio.
+
+## Pruebas
+
+```bash
+python -m unittest
+```
+
 ---
 
 
